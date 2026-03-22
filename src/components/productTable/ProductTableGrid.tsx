@@ -1,6 +1,6 @@
 import React from "react";
 import { AgGridReact } from "ag-grid-react";
-import type { ColDef } from "ag-grid-community";
+import { AllCommunityModule, ModuleRegistry, type ColDef } from "ag-grid-community";
 import type { CustomHeaderProps } from "ag-grid-react";
 import CustomHeaderTable from "./CustomHeaderTable";
 import type { Product, ProductFilters } from "../../types/product.types";
@@ -17,6 +17,11 @@ interface ProductTableGridProps {
         sortBy: string | undefined,
     ) => void;
 }
+
+  ModuleRegistry.registerModules([
+    AllCommunityModule
+  ]);
+
 
 export const ProductTableGrid: React.FC<ProductTableGridProps> = ({
     gridRef,
